@@ -1,8 +1,23 @@
 # grom
 
-[![ci](https://github.com/qf-studio/grom/actions/workflows/ci.yml/badge.svg)](https://github.com/qf-studio/grom/actions/workflows/ci.yml)
-[![release](https://img.shields.io/github/v/release/qf-studio/grom)](https://github.com/qf-studio/grom/releases)
+[![release](https://img.shields.io/github/v/release/Panahifarah/grom?include_prereleases&label=fork%20release)](https://github.com/Panahifarah/grom/releases)
+[![upstream](https://img.shields.io/github/v/release/qf-studio/grom?label=upstream)](https://github.com/qf-studio/grom/releases)
 [![license](https://img.shields.io/github/license/qf-studio/grom)](LICENSE)
+
+> [!NOTE]
+> **This is a fork of [qf-studio/grom](https://github.com/qf-studio/grom).**
+> It tracks upstream and adds features that are proposed upstream but not
+> merged yet. Once they land upstream, prefer the official release.
+>
+> | Feature | Upstream status |
+> |---|---|
+> | Prometheus auth (bearer / basic), custom CA, extra headers incl. `X-Scope-OrgID` tenants — see [Authentication, TLS and tenants](#authentication-tls-and-tenants) | PR [qf-studio/grom#3](https://github.com/qf-studio/grom/pull/3) |
+> | Named profiles (`--profile`) for several Prometheus backends | planned, issue [qf-studio/grom#2](https://github.com/qf-studio/grom/issues/2) |
+>
+> Fork releases are versioned `vX.Y.Z-fork.N` and published on
+> [this fork's releases page](https://github.com/Panahifarah/grom/releases).
+> Bugs in the fork-only features: open an issue here. Everything else:
+> upstream.
 
 **btop-style terminal dashboards for Prometheus & Grafana.**
 
@@ -23,6 +38,29 @@ Grafana dashboard JSON and get the same layout in your terminal.
 - Nothing renders *your* Grafana dashboards in the terminal. grom does.
 
 ## Install
+
+**This fork** (Linux / macOS, amd64 + arm64 — prebuilt binaries on the
+[fork releases page](https://github.com/Panahifarah/grom/releases)):
+
+```bash
+# prebuilt binary, e.g. linux/amd64:
+v=0.3.1-fork.1
+curl -fsSLO https://github.com/Panahifarah/grom/releases/download/v$v/grom_${v}_linux_amd64.tar.gz
+curl -fsSLO https://github.com/Panahifarah/grom/releases/download/v$v/checksums.txt
+sha256sum --ignore-missing -c checksums.txt && tar -xzf grom_${v}_linux_amd64.tar.gz grom
+install -m 0755 grom ~/.local/bin/grom
+```
+
+From source (the module path stays `github.com/qf-studio/grom` so the fork can
+keep merging upstream, which means `go install github.com/Panahifarah/...`
+does not work — clone instead):
+
+```bash
+git clone https://github.com/Panahifarah/grom && cd grom
+make build && install -m 0755 bin/grom ~/.local/bin/grom
+```
+
+**Upstream:**
 
 ```bash
 brew install --cask qf-studio/tap/grom   # macOS / Linux
