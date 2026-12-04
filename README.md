@@ -214,13 +214,6 @@ Releases are tag-driven: `make release V=x.y.z` pushes the tag and CI
 (goreleaser) publishes binaries + the Homebrew cask. The README GIF regenerates
 with `vhs docs/demo.tape` (point it at any live Prometheus).
 
-## Roadmap
-
-- Prometheus auth (basic / bearer / TLS)
-- Per-breakpoint restacking of imported layouts; 2-D canvas for
-  staircase grids
-- Config-free explore mode (metric browser, ad-hoc queries)
-
 ## License
 
 MIT © QF Studio
